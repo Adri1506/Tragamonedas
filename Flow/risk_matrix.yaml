@@ -1,0 +1,371 @@
+# Risk Matrix - Slot Machine V2
+
+## Resumen de Riesgos
+
+| ID | Riesgo | Probabilidad | Impacto | Nivel | Estado |
+|----|--------|--------------|---------|-------|--------|
+| R-001 | Complejidad del Bonus | Alta | Alto | CRÍTICO | Identificado |
+| R-002 | Cálculo de Premios | Media | Alto | ALTO | Identificado |
+| R-003 | Estado del Bonus | Alta | Alto | CRÍTICO | Identificado |
+| R-004 | Rendimiento | Media | Medio | MEDIO | Identificado |
+| R-005 | Distribución de Símbolos | Baja | Alto | MEDIO | Identificado |
+| R-006 | Integración JavaFX | Media | Medio | MEDIO | Identificado |
+| R-007 | Testing de Equilibrio | Alta | Medio | ALTO | Identificado |
+| R-008 | Mantenimiento de Código | Baja | Medio | BAJO | Identificado |
+
+---
+
+## Detalle de Riesgos
+
+### R-001: Complejidad del Bonus
+
+**Descripción**: El Bonus Game tiene múltiples reglas interdependientes que pueden generar bugs difíciles de detectar.
+
+**Componentes afectados**:
+- Activación con 3+ WILD
+- Selección de símbolo bonus
+- Mecánica scatter durante free spins
+- Regla del WILD durante bonus
+- Re-Trigger
+
+**Probabilidad**: ALTA
+- Múltiples estados interdependientes
+- Reglas especiales durante bonus
+- Interacciones no obvias
+
+**Impacto**: ALTO
+- Bugs en bonus afectan experiencia del usuario
+- Pérdida de credibilidad del juego
+- Posibles pérdidas financieras
+
+**Nivel de Riesgo**: CRÍTICO
+
+**Mitigación**:
+1. Implementar cada componente por separado
+2. Tests unitarios exhaustivos para cada regla
+3. Tests de integración para flujo completo
+4. Tabla de decisiones explícita para cada estado
+5. Código de validación en cada punto de decisión
+
+**Criterio de Aceptación**:
+- Todos los escenarios de bonus probados
+- Cero bugs en reglas de bonus
+- Documentación clara de cada regla
+
+---
+
+### R-002: Cálculo de Premios
+
+**Descripción**: Multiplicadores variables por símbolo y cantidad de aciertos pueden generar cálculos incorrectos.
+
+**Componentes afectados**:
+- Paytable
+- Cálculo de premios por línea
+- Cálculo de premios scatter (bonus)
+- Manejo de WILD en cálculos
+
+**Probabilidad**: MEDIA
+- Tabla de lookup explícita
+- Fórmula simple (Premio = Apuesta × Multiplicador)
+- Pero múltiples combinaciones posibles
+
+**Impacto**: ALTO
+- Cálculos incorrectos = pérdidas financieras
+- Bugs en paytable son críticos
+- Difíciles de detectar en testing manual
+
+**Nivel de Riesgo**: ALTO
+
+**Mitigación**:
+1. Tabla de lookup explícita (no fórmulas)
+2. Tests para cada símbolo y cantidad
+3. Tests de边界条件 (2, 3, 4, 5 aciertos)
+4. Validación de WILD en cada cálculo
+5. Logging de cálculos para auditoría
+
+**Criterio de Aceptación**:
+- Todos los símbolos probados
+- Todos los multiplicadores verificados
+- WILD manejado correctamente
+
+---
+
+### R-003: Estado del Bonus
+
+**Descripción**: Múltiples estados del bonus (inactivo, selección, free spins, re-trigger) pueden generar transiciones incorrectas.
+
+**Componentes afectados**:
+- Máquina de estados del bonus
+- Transiciones entre estados
+- Persistencia de estado durante free spins
+- Re-Trigger
+
+**Probabilidad**: ALTA
+- Estados interdependientes
+- Transiciones complejas
+- Estado persistente durante free spins
+
+**Impacto**: ALTO
+- Estados incorrectos = bonus no funciona
+- Pérdida de free spins
+- Experiencia de usuario destruida
+
+**Nivel de Riesgo**: CRÍTICO
+
+**Mitigación**:
+1. Máquina de estados explícita (State Pattern)
+2. Transiciones documentadas
+3. Tests para cada transición
+4. Validación de estado en cada operación
+5. Logging de cambios de estado
+
+**Criterio de Aceptación**:
+- Todos los estados implementados
+- Todas las transiciones probadas
+- Estado siempre consistente
+
+---
+
+### R-004: Rendimiento
+
+**Descripción**: Cálculos de probabilidad y generación de números aleatorios pueden ser costosos.
+
+**Componentes afectados**:
+- Generación de giros
+- Cálculo de premios
+- Cálculo de probabilidades
+- Animaciones (Fase 3)
+
+**Probabilidad**: MEDIA
+- Cálculos son simples
+- Pero se ejecutan frecuentemente
+- Animaciones pueden ser costosas
+
+**Impacto**: MEDIO
+- Giros lentos = mala experiencia
+- Animaciones con lag = frustración
+- Pero no es crítico para funcionalidad
+
+**Nivel de Riesgo**: MEDIO
+
+**Mitigación**:
+1. Precálculo de distribuciones
+2. Caching de resultados frecuentes
+3. Profiling periódico
+4. Optimización de algoritmos críticos
+5. Tests de rendimiento
+
+**Criterio de Aceptación**:
+- Giros en < 100ms
+- Animaciones a 60 FPS
+- Sin bloqueos de UI
+
+---
+
+### R-005: Distribución de Símbolos
+
+**Descripción**: Distribución de símbolos puede no ser equilibrada o tener errores.
+
+**Componentes afectados**:
+- Configuración de símbolos
+- Probabilidades de aparición
+- RTP teórico
+- Volatilidad del juego
+
+**Probabilidad**: BAJA
+- Distribución está definida en documento
+- Cálculos son straightforward
+- Pero errores de implementación son posibles
+
+**Impacto**: ALTO
+- Distribución incorrecta = RTP incorrecto
+- Juego desbalanceado
+- Problemas regulatorios potenciales
+
+**Nivel de Riesgo**: MEDIO
+
+**Mitigación**:
+1. Distribución hardcodeada (no calculada)
+2. Tests de conteo de símbolos
+3. Verificación de probabilidades
+4. Análisis de RTP teórico
+5. Pruebas de equilibrio en Fase 2
+
+**Criterio de Aceptación**:
+- Distribución exacta implementada
+- Probabilidades verificadas
+- RTP teórico calculado
+
+---
+
+### R-006: Integración JavaFX
+
+**Descripción**: Integración entre motor de juego y JavaFX puede ser compleja.
+
+**Componentes afectados**:
+- Comunicación motor → UI
+- Actualización de estado en tiempo real
+- Manejo de eventos de usuario
+- Animaciones
+
+**Probabilidad**: MEDIA
+- Arquitectura desacoplada ayuda
+- Pero sincronización es compleja
+- JavaFX tiene particularidades
+
+**Impacto**: MEDIO
+- Bugs de integración
+- UI no refleja estado real
+- Experiencia de usuario degradada
+
+**Nivel de Riesgo**: MEDIO
+
+**Mitigación**:
+1. Arquitectura desacoplada desde inicio
+2. Interfaces claras entre capas
+3. Tests de integración
+4. Eventos para comunicación
+5. State management explícito
+
+**Criterio de Aceptación**:
+- UI siempre refleja estado real
+- Sin bugs de sincronización
+- Eventos manejados correctamente
+
+---
+
+### R-007: Testing de Equilibrio
+
+**Descripción**: Verificar que el juego tiene RTP correcto y volatilidad adecuada es complejo.
+
+**Componentes afectados**:
+- Probabilidades reales vs teóricas
+- RTP en millones de giros
+- Volatilidad del juego
+- Frecuencia de bonus
+
+**Probabilidad**: ALTA
+- Requiere muchas simulaciones
+- Estadística compleja
+- Tiempo de cómputo significativo
+
+**Impacto**: MEDIO
+- Juego desbalanceado
+- Experiencia de usuario pobre
+- Problemas regulatorios
+
+**Nivel de Riesgo**: ALTO
+
+**Mitigación**:
+1. Fase 2 dedicada a testing
+2. Simulaciones automatizadas
+3. Análisis estadístico
+4. Ajuste de distribución si es necesario
+5. Documentación de resultados
+
+**Criterio de Aceptación**:
+- RTP teórico vs real dentro de 1%
+- Volatilidad en rango esperado
+- Frecuencia de bonus consistente
+
+---
+
+### R-008: Mantenimiento de Código
+
+**Descripción**: Código complejo puede ser difícil de mantener y extender.
+
+**Componentes afectados**:
+- Todos los módulos
+- Futuras extensiones
+- Corrección de bugs
+- Onboarding de nuevos desarrolladores
+
+**Probabilidad**: BAJA
+- Arquitectura bien definida
+- Principios SOLID
+- Pero complejidad inherente del dominio
+
+**Impacto**: MEDIO
+- Dificultad para hacer cambios
+- Introducción de bugs al modificar
+- Costo de mantenimiento alto
+
+**Nivel de Riesgo**: BAJO
+
+**Mitigación**:
+1. Principios SOLID
+2. Separación de responsabilidades
+3. Nombres claros y consistentes
+4. Tests exhaustivos
+5. Documentación
+
+**Criterio de Aceptación**:
+- Código limpio y legible
+- Tests con > 80% cobertura
+- Documentación actualizada
+
+---
+
+## Matriz de Probabilidad vs Impacto
+
+```
+Impacto
+  ↑
+  │
+ALTO   │  R-005  │  R-001  │  R-002  │
+  │         │  R-003  │         │
+  │         │         │         │
+MEDIO │  R-008  │  R-004  │  R-006  │
+  │         │  R-007  │         │
+  │         │         │         │
+BAJO  │         │         │         │
+  │
+  └──────────────────────────────────→ Probabilidad
+       BAJA      MEDIA      ALTA
+```
+
+---
+
+## Plan de Monitoreo
+
+### Durante Desarrollo
+- Revisar riesgos críticos semanalmente
+- Actualizar estado de mitigación
+- Documentar issues encontrados
+
+### Durante Testing
+- Ejecutar tests de regresión
+- Monitorear métricas de rendimiento
+- Verificar cálculos de premios
+
+### Durante Producción
+- Monitorear RTP real
+- Analizar logs de errores
+- Recopilar feedback de usuarios
+
+---
+
+## Responsables
+
+| Riesgo | Responsable | Frecuencia |
+|--------|-------------|------------|
+| R-001 | Arquitecto | Semanal |
+| R-002 | Backend Dev | Por release |
+| R-003 | Arquitecto | Semanal |
+| R-004 | Backend Dev | Semanal |
+| R-005 | Backend Dev | Por release |
+| R-006 | Frontend Dev | Por release |
+| R-007 | QA | Fase 2 |
+| R-008 | Tech Lead | Semanal |
+
+---
+
+## Conclusión
+
+Los riesgos críticos (R-001, R-003) requieren atención inmediata y mitigación proactiva. Los riesgos altos (R-002, R-007) requieren monitoreo constante. Los riesgos medios y bajos se pueden manejar con prácticas estándar de desarrollo.
+
+**Prioridad de mitigación**:
+1. R-001 y R-003 (Críticos)
+2. R-002 y R-007 (Altos)
+3. R-004, R-005, R-006 (Medios)
+4. R-008 (Bajo)

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.tragamonedas.javafx.BonusView"
+            styleClass="bonus-root"
+            prefWidth="650" prefHeight="450">
+
+    <!-- Zona Central: Matriz de Bonus -->
+    <center>
+        <VBox spacing="15" styleClass="bonus-center-container">
+            <!-- Título del bonus -->
+            <Label text="&#x1F31F; BONUS GAME &#x1F31F;" styleClass="bonus-title">
+                <font>
+                    <Font name="Arial Bold" size="30.0"/>
+                </font>
+            </Label>
+
+            <!-- Instrucciones -->
+            <Label text="Detén el marco para seleccionar tu símbolo bonus"
+                   styleClass="bonus-instruction"/>
+
+            <!-- Matriz de bonus -->
+            <GridPane fx:id="bonusMatrix" hgap="4" vgap="4" styleClass="bonus-matrix">
+                <!-- Las celdas se generan dinámicamente -->
+            </GridPane>
+        </VBox>
+    </center>
+
+    <!-- Zona Inferior: Controles e Información -->
+    <bottom>
+        <VBox spacing="15" styleClass="bonus-bottom-container">
+            <!-- Información del bonus -->
+            <VBox fx:id="bonusInfoBox" spacing="8" styleClass="bonus-info">
+                <Label fx:id="bonusSymbolLabel" text="Símbolo: ..." styleClass="bonus-info-label"/>
+                <Label fx:id="remainingSpinsLabel" text="Spins restantes: ..." styleClass="bonus-info-label"/>
+                <Label fx:id="totalPrizeLabel" text="Premio total: ..." styleClass="bonus-info-label"/>
+            </VBox>
+
+            <!-- Botón de acción -->
+            <StackPane alignment="CENTER">
+                <Button fx:id="stopButton" text="DETENER"
+                        onAction="#onStopClick"
+                        styleClass="button-stop"/>
+            </StackPane>
+        </VBox>
+    </bottom>
+
+</BorderPane>

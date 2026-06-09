@@ -1,0 +1,311 @@
+# Capability Matrix - Slot Machine V2
+
+# ============================================
+# CAPACIDADES TÉCNICAS REQUERIDAS
+# ============================================
+
+technical_capabilities:
+
+  # --- JAVA CORE ---
+  java_core:
+    status: "AVAILABLE"
+    version: "17+ LTS"
+    features:
+      - "Programación orientada a objetos"
+      - "Generics"
+      - "Streams API"
+      - "LocalDateTime"
+      - "Optional"
+    required: true
+
+  # --- GENERADOR DE NÚMEROS ALEATORIOS ---
+  random_number_generator:
+    status: "AVAILABLE"
+    implementation: "java.util.Random o SecureRandom"
+    features:
+      - "Generación de enteros aleatorios"
+      - "Semilla configurable para testing"
+      - "Reproducibilidad"
+    required: true
+    notes: "Usar SecureRandom para producción, Random para testing"
+
+  # --- ESTRUCTURAS DE DATOS ---
+  data_structures:
+    status: "AVAILABLE"
+    implementations:
+      - "java.util.List (ArrayList, LinkedList)"
+      - "java.util.Map (HashMap, TreeMap)"
+      - "java.util.Set (HashSet, TreeSet)"
+      - "java.util.Queue (ArrayDeque)"
+      - "java.util.Stack"
+      - "Arrays bidimensionales (int[][], Symbol[][])"
+    required: true
+
+  # --- MANEJO DE ESTADO ---
+  state_management:
+    status: "AVAILABLE"
+    patterns:
+      - "Máquina de estados (State Pattern)"
+      - "Builder Pattern para construcción de objetos"
+      - "Immutable objects para resultados"
+    required: true
+
+  # --- ARCHIVOS Y CONFIGURACIÓN ---
+  file_handling:
+    status: "AVAILABLE"
+    implementation: "java.io / java.nio"
+    features:
+      - "Lectura de archivos de configuración"
+      - "Persistencia en Fase 4"
+    required: false
+    phase: "4"
+
+  # --- FECHA Y HORA ---
+  date_time:
+    status: "AVAILABLE"
+    implementation: "java.time.LocalDateTime"
+    features:
+      - "Timestamps para sesiones"
+      - "Historial de giros"
+    required: false
+    phase: "4"
+
+# ============================================
+# CAPACIDADES DE JAVAFX
+# ============================================
+
+javafx_capabilities:
+
+  # --- JAVAFX CORE ---
+  javafx_core:
+    status: "AVAILABLE"
+    version: "17+"
+    features:
+      - "UI Builder"
+      - "FXML para layouts"
+      - "CSS para estilos"
+      - "Property binding"
+    required: true
+    phase: "3"
+
+  # --- ANIMACIONES ---
+  animations:
+    status: "AVAILABLE"
+    implementation: "javafx.animation"
+    classes:
+      - "Timeline"
+      - "KeyFrame"
+      - "TranslateTransition"
+      - "RotateTransition"
+      - "FadeTransition"
+      - "ScaleTransition"
+    required: true
+    phase: "3"
+
+  # --- GRÁFICOS ---
+  graphics:
+    status: "AVAILABLE"
+    implementation: "javafx.scene"
+    features:
+      - "Canvas para dibujo personalizado"
+      - "Shapes para símbolos"
+      - "ImageView para imágenes"
+      - "Effects para brillos"
+    required: true
+    phase: "3"
+
+  # --- AUDIO ---
+  audio:
+    status: "AVAILABLE"
+    implementation: "javafx.scene.media"
+    features:
+      - "Reproducción de sonidos"
+      - "Efectos de sonido"
+    required: false
+    phase: "4"
+
+  # --- CONCURRENCY ---
+  concurrency:
+    status: "AVAILABLE"
+    implementation: "javafx.application.Platform"
+    features:
+      - "runLater para actualizar UI"
+      - "Service para tareas en background"
+    required: true
+    phase: "3"
+
+# ============================================
+# CAPACIDADES DE BUILD
+# ============================================
+
+build_capabilities:
+
+  maven:
+    status: "AVAILABLE"
+    version: "3.8+"
+    features:
+      - "Gestión de dependencias"
+      - "Build lifecycle"
+      - "Plugins para JavaFX"
+    recommended: true
+
+  gradle:
+    status: "AVAILABLE"
+    version: "7+"
+    features:
+      - "Build flexible"
+      - "Kotlin DSL"
+      - "Plugins para JavaFX"
+    recommended: true
+
+# ============================================
+# CAPACIDADES DE TESTING
+# ============================================
+
+testing_capabilities:
+
+  junit:
+    status: "AVAILABLE"
+    version: "5+"
+    features:
+      - "Tests unitarios"
+      - "Assertions"
+      - "Parameterized tests"
+      - "Nested tests"
+    required: true
+
+  mockito:
+    status: "AVAILABLE"
+    version: "4+"
+    features:
+      - "Mocking de dependencias"
+      - "Stubbing"
+      - "Verification"
+    required: true
+
+  assertj:
+    status: "AVAILABLE"
+    version: "3+"
+    features:
+      - "Assertions fluent"
+      - "Mejor legibilidad"
+    recommended: true
+
+# ============================================
+# DEPENDENCIAS EXTERNAS
+# ============================================
+
+external_dependencies:
+
+  required:
+    - name: "JavaFX"
+      version: "17+"
+      purpose: "Interfaz gráfica"
+      phase: "3"
+
+    - name: "JUnit 5"
+      version: "5+"
+      purpose: "Testing unitario"
+      phase: "1"
+
+    - name: "Mockito"
+      version: "4+"
+      purpose: "Mocking en tests"
+      phase: "1"
+
+  optional:
+    - name: "AssertJ"
+      version: "3+"
+      purpose: "Assertions fluent"
+      phase: "1"
+
+    - name: "Log4j / SLF4J"
+      version: "2+"
+      purpose: "Logging"
+      phase: "2"
+
+    - name: "Jackson / Gson"
+      version: "2+"
+      purpose: "Serialización JSON"
+      phase: "4"
+
+# ============================================
+# CAPACIDADES DE PLATAFORMA
+# ============================================
+
+platform_capabilities:
+
+  desktop:
+    status: "AVAILABLE"
+    supported_os:
+      - "Windows"
+      - "macOS"
+      - "Linux"
+    java_runtime: "JRE 17+"
+    javafx_runtime: "JavaFX 17+"
+
+# ============================================
+# LIMITACIONES CONOCIDAS
+# ============================================
+
+limitations:
+
+  java limitations:
+    - "No hay sistema de archivos integrado para configuración (usar JSON/XML)"
+    - "No hay base de datos integrada (usar archivos o H2)"
+
+  javafx limitations:
+    - "Requiere JavaFX SDK separado del JDK"
+    - "No funciona en servidores headless"
+    - "Rendimiento limitado para animaciones complejas"
+
+# ============================================
+# RESUMEN DE DISPONIBILIDAD
+# ============================================
+
+availability_summary:
+
+  total_capabilities: 15
+  available: 15
+  unavailable: 0
+  partial: 0
+
+  by_phase:
+    phase_1:
+      available: 8
+      total: 8
+    phase_2:
+      available: 8
+      total: 8
+    phase_3:
+      available: 15
+      total: 15
+    phase_4:
+      available: 15
+      total: 15
+
+# ============================================
+# RECOMENDACIONES
+# ============================================
+
+recommendations:
+
+  build_system:
+    recommendation: "Maven"
+    justification: "Mejor soporte para JavaFX, más estable"
+
+  testing:
+    recommendation: "JUnit 5 + Mockito"
+    justification: "Estándar de la industria, mejor integración"
+
+  logging:
+    recommendation: "SLF4J + Logback"
+    justification: "Ligero, fácil de configurar"
+
+  state_management:
+    recommendation: "State Pattern"
+    justification: "Claridad en manejo de estados del bonus"
+
+  configuration:
+    recommendation: "JSON con Jackson"
+    justification: "Flexible, fácil de leer y modificar"

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.tragamonedas.javafx.MainController"
+            styleClass="root"
+            prefWidth="1200" prefHeight="750"
+            maxWidth="1200" maxHeight="750">
+
+    <!-- ====== TOP: TÍTULO Y ENCABEZADO ====== -->
+    <top>
+        <HBox styleClass="header-container" prefHeight="70" alignment="CENTER" spacing="20">
+            <!-- Título -->
+            <Label text="&#x1F30D; WORLD SLOTS &#x1F30D;" styleClass="game-title">
+                <font>
+                    <Font name="Arial Bold" size="32.0"/>
+                </font>
+            </Label>
+            
+            <!-- Separador vertical -->
+            <Region styleClass="gold-separator" prefWidth="2" prefHeight="50"/>
+            
+            <!-- Info del juego -->
+            <HBox spacing="15" alignment="CENTER">
+                <VBox styleClass="info-box">
+                    <Label text="CRÉDITO" styleClass="info-label"/>
+                    <Label fx:id="creditsLabel" text="1000" styleClass="info-value"/>
+                </VBox>
+                <VBox styleClass="info-box">
+                    <Label text="APUESTA" styleClass="info-label"/>
+                    <Label fx:id="betPerLineLabel" text="10" styleClass="info-value"/>
+                </VBox>
+                <VBox styleClass="info-box">
+                    <Label text="LÍNEA" styleClass="info-label"/>
+                    <Label fx:id="activeLinesLabel" text="1" styleClass="info-value"/>
+                </VBox>
+                <VBox styleClass="info-box">
+                    <Label text="GANANCIA" styleClass="info-label"/>
+                    <Label fx:id="totalWinLabel" text="0" styleClass="info-value-win"/>
+                </VBox>
+                <HBox styleClass="last-prize-box" alignment="CENTER_LEFT" spacing="5">
+                    <Label text="ÚLTIMO PREMIO" styleClass="info-label"/>
+                    <Label fx:id="lastPrizeLabel" text="" styleClass="last-prize-text"/>
+                </HBox>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- ====== CENTER: CARRILES + CONTROLES + STATUS ====== -->
+    <center>
+        <VBox spacing="0" alignment="CENTER">
+            <!-- Grid de carretes -->
+            <GridPane fx:id="reelsContainer" hgap="2" vgap="2"
+                      styleClass="reels-container" alignment="CENTER"
+                      VBox.vgrow="ALWAYS">
+                <!-- Columnas y filas se generan dinámicamente -->
+            </GridPane>
+
+            <!-- Controles -->
+            <HBox spacing="12" styleClass="controls-container" alignment="CENTER">
+                <Button fx:id="lineDownButton" text="LÍNEA -"
+                        onAction="#onLineDownClick"
+                        styleClass="btn-control"/>
+                <Button fx:id="betDownButton" text="APUESTA -"
+                        onAction="#onBetDownClick"
+                        styleClass="btn-control"/>
+                <StackPane alignment="CENTER">
+                    <Button fx:id="spinButton" text="&#x1F534; GIRAR"
+                            onAction="#onSpinClick"
+                            styleClass="btn-spin"/>
+                </StackPane>
+                <Button fx:id="betUpButton" text="APUESTA +"
+                        onAction="#onBetUpClick"
+                        styleClass="btn-control"/>
+                <Button fx:id="lineUpButton" text="LÍNEA +"
+                        onAction="#onLineUpClick"
+                        styleClass="btn-control"/>
+                <Button fx:id="maxBetButton" text="MAX"
+                        onAction="#onMaxBetClick"
+                        styleClass="btn-max"/>
+            </HBox>
+
+            <!-- Status bar -->
+            <HBox styleClass="status-bar" alignment="CENTER">
+                <Label fx:id="statusLabel" text="Listo para girar" styleClass="status-text"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="addCreditsButton" text="+10 Créditos"
+                        onAction="#onAddCreditsClick"
+                        styleClass="btn-add-credits"/>
+                <Button text="Retirar"
+                        onAction="#onWithdrawClick"
+                        styleClass="btn-withdraw"/>
+            </HBox>
+        </VBox>
+    </center>
+
+    <!-- ====== RIGHT: PAYTABLE Y PREMIOS (full height) ====== -->
+    <right>
+        <VBox spacing="8" prefWidth="290" styleClass="right-panel" VBox.vgrow="ALWAYS">
+            <BorderPane.margin>
+                <Insets top="0" right="4" bottom="0" left="0"/>
+            </BorderPane.margin>
+            <!-- Título de paytable -->
+            <Label text="&#x1F3B2; TABLA DE PREMIOS" styleClass="paytable-title"/>
+            
+            <!-- Paytable scrollable - fills remaining height -->
+            <ScrollPane fitToWidth="true" styleClass="paytable-scroll" VBox.vgrow="ALWAYS">
+                <VBox fx:id="paytableBox" spacing="2" styleClass="paytable-content">
+                    <!-- Se genera dinámicamente -->
+                </VBox>
+            </ScrollPane>
+        </VBox>
+    </right>
+
+</BorderPane>

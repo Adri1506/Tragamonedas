@@ -1,0 +1,657 @@
+/* ============================================
+   WORLD SLOTS - Tema Banderas del Mundo
+   Stylesheet Principal
+   ============================================ */
+
+/* === Variables de Color (referencia) ===
+   --bg-dark: #0a0a1a
+   --bg-reels: #0d1117
+   --gold: #ffd700
+   --gold-dark: #b8860b
+   --gold-light: #ffec8b
+   --spin-red: #dc143c
+   --spin-red-hover: #ff4500
+*/
+
+/* === Root Container === */
+.root {
+    -fx-background-color: #0a0a1a;
+    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+}
+
+/* ============================================
+   HEADER - Título del Juego
+   ============================================ */
+.header-container {
+    -fx-background-color: linear-gradient(to right, #1a0a2e, #0d1b2a, #1a0a2e);
+    -fx-border-color: transparent transparent #ffd700 transparent;
+    -fx-border-width: 0 0 3 0;
+    -fx-alignment: center;
+    -fx-padding: 8 15;
+    -fx-spacing: 15;
+}
+
+.game-title {
+    -fx-text-fill: #ffd700;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, #ffd700, 20, 0.5, 0, 0);
+}
+
+/* ============================================
+   REELS FRAME - Marco Dorado de los Carriles
+   ============================================ */
+.reels-container {
+    -fx-alignment: center;
+    -fx-padding: 6;
+    -fx-background-color: #0d1117;
+    -fx-background-radius: 6;
+    -fx-border-color: #2a2a3e;
+    -fx-border-width: 2;
+    -fx-border-radius: 6;
+}
+
+/* ============================================
+   LINE NUMBERS - Números de Líneas a los Lados
+   ============================================ */
+.line-number {
+    -fx-background-color: linear-gradient(to bottom, #1a1a3e, #0a0a2e);
+    -fx-text-fill: #ffd700;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-min-width: 28;
+    -fx-max-width: 28;
+    -fx-min-height: 28;
+    -fx-max-height: 28;
+    -fx-background-radius: 14;
+    -fx-border-color: #ffd700;
+    -fx-border-width: 1;
+    -fx-border-radius: 14;
+    -fx-padding: 0;
+}
+
+.line-number-active {
+    -fx-background-color: linear-gradient(to bottom, #ffd700, #b8860b);
+    -fx-text-fill: #0a0a1a;
+    -fx-border-color: #ffec8b;
+}
+
+/* ============================================
+   SYMBOL CELLS - Celdas de Banderas
+   ============================================ */
+.symbol-cell {
+    -fx-background-color: #16162a;
+    -fx-alignment: center;
+    -fx-border-color: #3a3a5e;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 2;
+    -fx-min-width: 130;
+    -fx-max-width: 130;
+    -fx-min-height: 85;
+    -fx-max-height: 85;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 3, 0, 0, 1);
+}
+
+.symbol-cell:hover {
+    -fx-border-color: #ffd700;
+    -fx-border-width: 2;
+}
+
+.symbol-cell-empty {
+    -fx-background-color: linear-gradient(to bottom, #1a1a3e, #0d0d2e);
+    -fx-border-color: #2a2a4e;
+    -fx-text-fill: #3a3a6e;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.symbol-cell-win {
+    -fx-background-color: linear-gradient(to bottom, #ffd700, #ffaa00);
+    -fx-border-color: #ffec8b;
+    -fx-border-width: 3;
+    -fx-text-fill: #0a0a1a;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, #ffd700, 20, 0.8, 0, 0);
+}
+
+/* ============================================
+   BOTTOM SECTION - Panel Info y Controles
+   ============================================ */
+.bottom-section {
+    -fx-background-color: linear-gradient(to top, #0a0a1a, #12122a);
+    -fx-border-color: #ffd700 transparent transparent transparent;
+    -fx-border-width: 2 0 0 0;
+    -fx-alignment: center-left;
+}
+
+/* === Info Panel === */
+.info-panel {
+    -fx-padding: 8 20;
+    -fx-background-color: linear-gradient(to bottom, rgba(255,215,0,0.08), transparent);
+}
+
+.info-box {
+    -fx-alignment: center;
+    -fx-padding: 4 8;
+    -fx-background-color: rgba(255,215,0,0.05);
+    -fx-background-radius: 6;
+    -fx-border-color: #3a3a5e;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+}
+
+.info-label {
+    -fx-text-fill: #b8860b;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+}
+
+.info-value {
+    -fx-text-fill: #ffd700;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+}
+
+.info-value-win {
+    -fx-text-fill: #00ff88;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, #00ff88, 10, 0.5, 0, 0);
+}
+
+.gold-separator {
+    -fx-background-color: linear-gradient(to right, transparent, #ffd700, transparent);
+}
+
+/* === Controls === */
+.controls-container {
+    -fx-padding: 10 20;
+    -fx-background-color: rgba(10,10,26,0.8);
+}
+
+/* Botones de control (LINEA, APUESTA) */
+.btn-control {
+    -fx-background-color: linear-gradient(to bottom, #1a3a6e, #0d2040);
+    -fx-text-fill: #88aaff;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 14;
+    -fx-cursor: hand;
+    -fx-border-color: #4488cc;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-min-width: 90;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 3, 0, 0, 1);
+}
+
+.btn-control:hover {
+    -fx-background-color: linear-gradient(to bottom, #2a4a8e, #1d3060);
+    -fx-text-fill: #aaccff;
+    -fx-border-color: #66aaee;
+}
+
+.btn-control:pressed {
+    -fx-background-color: linear-gradient(to bottom, #0d2040, #1a3a6e);
+}
+
+.btn-control:disabled {
+    -fx-background-color: #1a1a2e;
+    -fx-text-fill: #3a3a5e;
+    -fx-border-color: #2a2a4e;
+}
+
+/* Botón SPIN (GRANDE y ROJO) */
+.btn-spin {
+    -fx-background-color: linear-gradient(to bottom, #ff2050, #dc143c, #a01028);
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 35;
+    -fx-padding: 15 45;
+    -fx-cursor: hand;
+    -fx-min-width: 160;
+    -fx-min-height: 65;
+    -fx-border-color: #ff6080;
+    -fx-border-width: 3;
+    -fx-border-radius: 35;
+    -fx-effect: dropshadow(gaussian, rgba(220,20,60,0.6), 15, 0.3, 0, 3);
+}
+
+.btn-spin:hover {
+    -fx-background-color: linear-gradient(to bottom, #ff4060, #ff4500, #cc1830);
+    -fx-border-color: #ff8090;
+    -fx-effect: dropshadow(gaussian, rgba(255,69,0,0.7), 20, 0.4, 0, 0);
+}
+
+.btn-spin:pressed {
+    -fx-background-color: linear-gradient(to bottom, #a01028, #dc143c, #ff2050);
+}
+
+.btn-spin:disabled {
+    -fx-background-color: linear-gradient(to bottom, #3a3a5e, #2a2a4e);
+    -fx-text-fill: #5a5a7e;
+    -fx-border-color: #4a4a6e;
+    -fx-effect: null;
+}
+
+/* Botón SPIN durante BONUS */
+.btn-spin-bonus {
+    -fx-background-color: linear-gradient(to bottom, #ff8c00, #ff6600, #cc5500);
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 35;
+    -fx-padding: 15 35;
+    -fx-cursor: hand;
+    -fx-min-width: 160;
+    -fx-min-height: 65;
+    -fx-border-color: #ffaa44;
+    -fx-border-width: 3;
+    -fx-border-radius: 35;
+    -fx-effect: dropshadow(gaussian, rgba(255,140,0,0.6), 15, 0.3, 0, 3);
+}
+
+.btn-spin-bonus:hover {
+    -fx-background-color: linear-gradient(to bottom, #ffaa33, #ff8c00, #e06600);
+    -fx-border-color: #ffcc66;
+}
+
+.btn-spin-bonus:pressed {
+    -fx-background-color: linear-gradient(to bottom, #cc5500, #ff6600, #ff8c00);
+}
+
+/* Botón MAX BET */
+.btn-max {
+    -fx-background-color: linear-gradient(to bottom, #228b22, #1a6b1a);
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 18;
+    -fx-cursor: hand;
+    -fx-border-color: #44bb44;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-min-width: 70;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,100,0,0.4), 4, 0, 0, 1);
+}
+
+.btn-max:hover {
+    -fx-background-color: linear-gradient(to bottom, #2a9b2a, #1a7b1a);
+    -fx-border-color: #55cc55;
+}
+
+.btn-max:pressed {
+    -fx-background-color: linear-gradient(to bottom, #1a6b1a, #228b22);
+}
+
+.btn-add-credits {
+    -fx-background-color: linear-gradient(to bottom, #4169e1, #2850b8);
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 4 10;
+    -fx-cursor: hand;
+    -fx-border-color: #6688ee;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+}
+
+.btn-add-credits:hover {
+    -fx-background-color: linear-gradient(to bottom, #5577ee, #3860c8);
+}
+
+/* === Status Bar === */
+.status-bar {
+    -fx-padding: 6 20;
+    -fx-background-color: linear-gradient(to right, #0a0a1a, #1a1a3e, #0a0a1a);
+    -fx-border-color: #2a2a4e transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+.status-text {
+    -fx-text-fill: #88aaff;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 10;
+}
+
+.status-bonus {
+    -fx-text-fill: #ffd700;
+    -fx-effect: dropshadow(gaussian, #ffd700, 8, 0.5, 0, 0);
+}
+
+.status-completed {
+    -fx-text-fill: #00ff88;
+    -fx-effect: dropshadow(gaussian, #00ff88, 8, 0.5, 0, 0);
+}
+
+/* ============================================
+   RIGHT PANEL - Paytable y Premios
+   ============================================ */
+.right-panel {
+    -fx-padding: 10;
+    -fx-background-color: linear-gradient(to bottom, #12122a, #0a0a1a);
+    -fx-border-color: #ffd700;
+    -fx-border-width: 2;
+    -fx-border-radius: 0;
+}
+
+.paytable-title {
+    -fx-text-fill: #ffd700;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-padding: 5;
+}
+
+.paytable-scroll {
+    -fx-padding: 5;
+    -fx-background-color: rgba(30,60,120,0.3);
+    -fx-background-radius: 6;
+    -fx-border-color: #4488ff;
+    -fx-border-width: 2;
+    -fx-border-radius: 6;
+    -fx-vbar-policy: never;
+}
+
+/* Fondo del viewport del ScrollPane */
+.paytable-scroll .viewport {
+    -fx-background-color: rgba(20,40,80,0.4);
+}
+
+.paytable-header {
+    -fx-text-fill: #88bbff;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 3 5;
+}
+
+.paytable-row {
+    -fx-text-fill: #cccccc;
+    -fx-font-size: 11px;
+    -fx-padding: 2 5;
+}
+
+.paytable-row:hover {
+    -fx-background-color: rgba(68,136,255,0.15);
+    -fx-text-fill: #ffffff;
+}
+
+/* ============================================
+   BONUS WINDOW STYLES
+   ============================================ */
+.bonus-root {
+    -fx-background-color: linear-gradient(to bottom, #0a0a1a, #1a0a2e);
+}
+
+.bonus-center-container {
+    -fx-alignment: center;
+    -fx-padding: 20;
+}
+
+.bonus-title {
+    -fx-text-fill: #ffd700;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, #ffd700, 20, 0.6, 0, 0);
+}
+
+.bonus-instruction {
+    -fx-text-fill: #88aaff;
+    -fx-font-size: 14px;
+    -fx-alignment: center;
+}
+
+.bonus-matrix {
+    -fx-alignment: center;
+    -fx-padding: 15;
+    -fx-background-color: #0d1117;
+    -fx-background-radius: 10;
+    -fx-border-color: #ffd700;
+    -fx-border-width: 4;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, #ffd700, 15, 0.5, 0, 0);
+}
+
+.bonus-bottom-container {
+    -fx-alignment: center;
+    -fx-padding: 15;
+    -fx-background-color: linear-gradient(to top, #0a0a1a, #1a1a3e);
+}
+
+.bonus-info {
+    -fx-alignment: center;
+    -fx-padding: 10;
+    -fx-background-color: rgba(255,215,0,0.08);
+    -fx-background-radius: 8;
+    -fx-border-color: #ffd700;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+
+.bonus-info-label {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 3;
+}
+
+.bonus-prize {
+    -fx-text-fill: #ffd700;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, #ffd700, 10, 0.5, 0, 0);
+}
+
+.bonus-complete {
+    -fx-text-fill: #ffd700;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, #ffd700, 20, 0.7, 0, 0);
+}
+
+.bonus-final-prize {
+    -fx-text-fill: #00ff88;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-padding: 5;
+    -fx-effect: dropshadow(gaussian, #00ff88, 10, 0.5, 0, 0);
+}
+
+.retrigger-text {
+    -fx-text-fill: #0a0a1a;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 10;
+    -fx-background-color: linear-gradient(to bottom, #ffd700, #ffaa00);
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, #ffd700, 15, 0.6, 0, 0);
+}
+
+/* === Botón STOP (Bonus) - Se usa como clase btn-stop === */
+.btn-stop {
+    -fx-background-color: linear-gradient(to bottom, #ff2050, #dc143c, #a01028);
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 35;
+    -fx-padding: 15 45;
+    -fx-cursor: hand;
+    -fx-min-width: 160;
+    -fx-min-height: 65;
+    -fx-border-color: #ff6080;
+    -fx-border-width: 3;
+    -fx-border-radius: 35;
+    -fx-effect: dropshadow(gaussian, rgba(220,20,60,0.6), 15, 0.3, 0, 3);
+}
+
+.btn-stop:hover {
+    -fx-background-color: linear-gradient(to bottom, #ff4060, #ff4500, #cc1830);
+    -fx-border-color: #ff8090;
+    -fx-effect: dropshadow(gaussian, rgba(255,69,0,0.7), 20, 0.4, 0, 0);
+}
+
+.btn-stop:pressed {
+    -fx-background-color: linear-gradient(to bottom, #a01028, #dc143c, #ff2050);
+}
+
+/* === Frame Highlight (Bonus Selection) === */
+.frame-highlight {
+    -fx-border-color: #ff2050;
+    -fx-border-width: 3;
+    -fx-effect: dropshadow(gaussian, #ff2050, 20, 0.8, 0, 0);
+    -fx-background-color: rgba(255,32,80,0.15);
+}
+
+/* === Bonus Trigger Flash === */
+.bonus-trigger-flash {
+    -fx-background-color: #ffd700;
+    -fx-text-fill: #0a0a1a;
+}
+
+/* ============================================
+   SCROLLBAR STYLING
+   ============================================ */
+.scroll-bar {
+    -fx-background-color: #1a1a2e;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: linear-gradient(to bottom, #ffd700, #b8860b);
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #0d0d2e;
+}
+
+/* ============================================
+   TOOLTIP STYLING
+   ============================================ */
+.tooltip {
+    -fx-background-color: linear-gradient(to bottom, #1a1a3e, #0d0d2e);
+    -fx-text-fill: #ffd700;
+    -fx-border-color: #ffd700;
+    -fx-border-width: 1;
+    -fx-font-size: 12px;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+
+/* ============================================
+   ANIMATIONS & EFFECTS
+   ============================================ */
+
+/* Efecto de brillo pulsante para premios */
+@keyframes shimmer {
+    0% { -fx-effect: dropshadow(gaussian, #ffd700, 10, 0.3, 0, 0); }
+    50% { -fx-effect: dropshadow(gaussian, #ffd700, 20, 0.8, 0, 0); }
+    100% { -fx-effect: dropshadow(gaussian, #ffd700, 10, 0.3, 0, 0); }
+}
+
+/* Brillo dorado sutil */
+.gold-glow {
+    -fx-effect: dropshadow(gaussian, #ffd700, 8, 0.4, 0, 0);
+}
+
+/* Brillo verde para ganancias */
+.win-glow {
+    -fx-effect: dropshadow(gaussian, #00ff88, 12, 0.5, 0, 0);
+}
+
+/* ============================================
+   DIALOG STYLING
+   ============================================ */
+.dialog {
+    -fx-background-color: linear-gradient(to bottom, #1a1a3e, #0d0d2e);
+}
+
+.dialog .content {
+    -fx-text-fill: white;
+}
+
+.dialog .label {
+    -fx-text-fill: #cccccc;
+}
+
+.dialog .button-bar .button {
+    -fx-background-color: linear-gradient(to bottom, #1a3a6e, #0d2040);
+    -fx-text-fill: #88aaff;
+    -fx-background-radius: 6;
+    -fx-border-color: #4488cc;
+    -fx-border-width: 1;
+}
+
+.dialog .button-bar .button:hover {
+    -fx-background-color: linear-gradient(to bottom, #2a4a8e, #1d3060);
+}
+
+.dialog .combo-box {
+    -fx-background-color: #1a1a3e;
+    -fx-border-color: #4488cc;
+    -fx-border-width: 1;
+}
+
+.dialog .combo-box .list-cell {
+    -fx-text-fill: white;
+    -fx-background-color: #1a1a3e;
+}
+
+/* === Combo Message === */
+.combo-message {
+    -fx-text-fill: #00ff88;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 10;
+    -fx-alignment: center;
+    -fx-wrap-text: true;
+    -fx-max-width: 400;
+}
+
+/* === Last Prize Box === */
+.last-prize-box {
+    -fx-padding: 4 8;
+    -fx-background-color: rgba(255,215,0,0.08);
+    -fx-background-radius: 6;
+    -fx-border-color: #3a3a5e;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-max-width: 250;
+}
+
+.last-prize-text {
+    -fx-text-fill: #00ff88;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-wrap-text: true;
+}
+
+/* Botón Retirar */
+.btn-withdraw {
+    -fx-background-color: linear-gradient(to bottom, #cc3333, #991111);
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 4 10;
+    -fx-cursor: hand;
+    -fx-border-color: #ff4444;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+}
+
+.btn-withdraw:hover {
+    -fx-background-color: linear-gradient(to bottom, #dd4444, #aa2222);
+}

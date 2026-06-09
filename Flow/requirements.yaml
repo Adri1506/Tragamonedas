@@ -1,0 +1,382 @@
+# Requirements Definition - Slot Machine V2
+
+project:
+  name: "Slot Machine V2"
+  description: "Tragamonedas de 5 carriles con arquitectura desacoplada de interfaz gráfica"
+  version: "2.0.0"
+
+# ============================================
+# REQUISITOS FUNCIONALES
+# ============================================
+
+functional_requirements:
+
+  # --- MOTOR DE Juego Base ---
+  FR-001:
+    name: "Estructura de Carriles"
+    description: "Sistema de 5 carriles verticales con 44 posiciones cada uno"
+    priority: "HIGH"
+    status: "DEFINED"
+    acceptance_criteria:
+      - "5 carriles implementados"
+      - "44 posiciones por carril"
+      - "Cada carril tiene su propio orden de símbolos"
+      - "Símbolos pueden repetirse dentro del carril"
+
+  FR-002:
+    name: "Área Visible"
+    description: "Mostrar 3 símbolos por carril en matriz 3x5"
+    priority: "HIGH"
+    status: "DEFINED"
+    acceptance_criteria:
+      - "Solo 3 símbolos visibles por carril"
+      - "Matriz visible de 3 filas × 5 columnas"
+      - "Posición final calculada con offsetFinal = movimientos % 44"
+
+  FR-003:
+    name: "Sistema de Giro"
+    description: "Cada carril gira independientemente con cantidad aleatoria de movimientos"
+    priority: "HIGH"
+    status: "DEFINED"
+    acceptance_criteria:
+      - "Cada carril genera cantidad aleatoria independiente de movimientos"
+      - "Cálculo correcto de posición final"
+      - "Giros reproducibles para testing"
+
+  # --- SISTEMA DE APUESTAS ---
+  FR-004:
+    name: "Apuesta Base"
+    description: "Apuesta inicial de 10 créditos"
+    priority: "HIGH"
+    status: "DEFINED"
+    acceptance_criteria:
+      - "Apuesta base establecida en 10 créditos"
+
+  FR-005:
+    name: "Doblado de Apuesta"
+    description: "Jugador puede doblar apuesta hasta 5 veces"
+    priority: "HIGH"
+    status: "DEFINED"
+    values: [10, 20, 40, 80, 160, 320]
+    acceptance_criteria:
+      - "Valores disponibles: 10, 20, 40, 80, 160, 320"
+      - "Jugador puede seleccionar cualquier valor"
+      - "Validación de saldo suficiente"
+
+  FR-006:
+    name: "Líneas Activas"
+    description: "Jugador puede activar 1, 2 o 3 líneas"
+    priority: "HIGH"
+    status: "DEFINED"
+    options: [1, 2, 3]
+    acceptance_criteria:
+      - "Opciones: 1, 2 o 3 líneas"
+      - "Costo total = Apuesta por línea × Líneas activas"
+
+  # --- SÍMBOLOS ---
+  FR-007:
+    name: "Símbolos Normales"
+    description: "12 símbolos normales numerados del 1 al 12"
+    priority: "HIGH"
+    status: "DEFINED"
+    symbols: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+
+  FR-008:
+    name: "Símbolo WILD"
+    description: "Comodín que reemplaza cualquier símbolo normal"
+    priority: "HIGH"
+    status: "DEFINED"
+    functions:
+      - "Reemplazar cualquier símbolo normal para completar combinaciones"
+      - "Activar Bonus Game con 3+ WILD visibles"
+
+  # --- DISTRIBUCIÓN ---
+  FR-009:
+    name: "Distribución por Carril"
+    description: "Distribución oficial de 44 posiciones por carril"
+    priority: "HIGH"
+    status: "DEFINED"
+    distribution:
+      symbol_1: 6
+      symbol_2: 5
+      symbol_3: 5
+      symbol_4: 4
+      symbol_5: 4
+      symbol_6: 4
+      symbol_7: 3
+      symbol_8: 3
+      symbol_12: 3
+      symbol_9: 2
+      symbol_11: 1
+      symbol_10: 1
+      wild: 3
+    total: 44
+
+  # --- PAYTABLE ---
+  FR-010:
+    name: "Tabla de Premios"
+    description: "Paytable oficial con multiplicadores por símbolo"
+    priority: "HIGH"
+    status: "DEFINED"
+    paytable:
+      symbol_1:
+        3: 5
+        4: 25
+        5: 100
+      symbol_2:
+        3: 5
+        4: 25
+        5: 100
+      symbol_3:
+        3: 5
+        4: 25
+        5: 100
+      symbol_4:
+        3: 5
+        4: 40
+        5: 150
+      symbol_5:
+        3: 5
+        4: 40
+        5: 150
+      symbol_6:
+        3: 5
+        4: 40
+        5: 150
+      symbol_7:
+        2: 5
+        3: 30
+        4: 100
+        5: 750
+      symbol_8:
+        2: 5
+        3: 30
+        4: 100
+        5: 750
+      symbol_12:
+        2: 5
+        3: 30
+        4: 100
+        5: 750
+      symbol_9:
+        2: 5
+        3: 40
+        4: 400
+        5: 2000
+      symbol_11:
+        3: 100
+        4: 500
+        5: 2000
+      symbol_10:
+        2: 10
+        3: 100
+        4: 1000
+        5: 10000
+
+  # --- LÍNEAS DE JUEGO ---
+  FR-011:
+    name: "Líneas de Juego"
+    description: "3 líneas predefinidas (superior, central, inferior)"
+    priority: "HIGH"
+    status: "DEFINED"
+    lines:
+      superior: "[0][0] [0][1] [0][2] [0][3] [0][4]"
+      central: "[1][0] [1][1] [1][2] [1][3] [1][4]"
+      inferior: "[2][0] [2][1] [2][2] [2][3] [2][4]"
+
+  # --- BONUS GAME ---
+  FR-012:
+    name: "Activación de Bonus"
+    description: "Bonus se activa con 3 o más WILD visibles en cualquier posición"
+    priority: "HIGH"
+    status: "DEFINED"
+    activation: "3+ WILD en matriz visible 3x5"
+    notes: "No depende de líneas activas"
+
+  FR-013:
+    name: "Selección de Símbolo Bonus"
+    description: "Marco luminoso se mueve aleatoriamente entre 15 posiciones visibles"
+    priority: "HIGH"
+    status: "DEFINED"
+    behavior:
+      - "Matriz queda congelada"
+      - "Marco se mueve aleatoriamente"
+      - "Jugador pulsa DETENER"
+      - "Símbolo bajo marco es el Símbolo Bonus"
+
+  FR-014:
+    name: "Tiradas Gratis"
+    description: "10 Free Spins al iniciar bonus"
+    priority: "HIGH"
+    status: "DEFINED"
+    initial_spins: 10
+
+  FR-015:
+    name: "Mecánica Especial del Bonus"
+    description: "Símbolo bonus combina en cualquier posición visible durante free spins"
+    priority: "HIGH"
+    status: "DEFINED"
+    rules:
+      - "No se consideran líneas tradicionales"
+      - "Cuenta cantidad total del símbolo bonus en matriz 3x5"
+      - "WILD NO cuenta como símbolo bonus"
+
+  FR-016:
+    name: "Re-Trigger"
+    description: "+10 Free Spins si aparecen 3+ WILD durante bonus"
+    priority: "HIGH"
+    status: "DEFINED"
+    rules:
+      - "Misma condición: 3+ WILD visibles"
+      - "No selecciona nuevo símbolo"
+      - "No reinicia bonus"
+      - "Símbolo bonus permanece activo"
+
+  # --- PREMIOS ---
+  FR-017:
+    name: "Cálculo de Premios"
+    description: "Fórmula: Premio = Apuesta × Multiplicador"
+    priority: "HIGH"
+    status: "DEFINED"
+    formula: "Premio = Apuesta × Multiplicador"
+
+# ============================================
+# REQUISITOS NO FUNCIONALES
+# ============================================
+
+non_functional_requirements:
+
+  NFR-001:
+    name: "Arquitectura Desacoplada"
+    description: "Lógica del juego independiente de interfaz gráfica"
+    priority: "HIGH"
+    status: "DEFINED"
+    constraints:
+      - "Motor debe funcionar en consola antes de JavaFX"
+      - "JavaFX solo representa estado del motor"
+      - "Separación clara entre capas"
+
+  NFR-002:
+    name: "Fases de Desarrollo"
+    description: "Desarrollo en 4 fases secuenciales"
+    priority: "HIGH"
+    status: "DEFINED"
+    phases:
+      phase_1: "Motor completo en consola"
+      phase_2: "Pruebas de equilibrio"
+      phase_3: "Implementación JavaFX"
+      phase_4: "Animaciones, efectos, sonidos, persistencia"
+
+  NFR-003:
+    name: "Rendimiento"
+    description: "Cálculos deben ejecutarse en tiempo real"
+    priority: "MEDIUM"
+    status: "DEFINED"
+    constraints:
+      - "Giros deben ser instantáneos"
+      - "Cálculos de premios en < 100ms"
+
+  NFR-004:
+    name: "Mantenibilidad"
+    description: "Código debe ser fácil de mantener y extender"
+    priority: "MEDIUM"
+    status: "DEFINED"
+    constraints:
+      - "Principios SOLID"
+      - "Separación de responsabilidades"
+      - "Nombres claros y consistentes"
+
+  NFR-005:
+    name: "Testeabilidad"
+    description: "Componentes deben ser probables de forma aislada"
+    priority: "HIGH"
+    status: "DEFINED"
+    constraints:
+      - "Inyección de dependencias"
+      - "Interfaces para componentes principales"
+      - "Tests unitarios posibles"
+
+# ============================================
+# RESTRICCIONES
+# ============================================
+
+constraints:
+
+  technical:
+    - "Java 17+ LTS"
+    - "JavaFX para interfaz gráfica"
+    - "Sistema de build no especificado (asumir Maven o Gradle)"
+
+  business:
+    - "MVP: Motor en consola"
+    - "Post-MVP: JavaFX con animaciones"
+
+  regulatory:
+    - "No especificado"
+
+# ============================================
+# SUPUESTOS EXPLÍCITOS
+# ============================================
+
+assumptions:
+
+  A-001:
+    description: "Distribución de símbolos idéntica en todos los carriles"
+    risk: "LOW"
+    justification: "Documento dice 'Cada carril posee su propio orden' pero distribución parece ser la misma"
+
+  A-002:
+    description: "Sin límite máximo de créditos (tipo long)"
+    risk: "LOW"
+    justification: "No se especifica límite"
+
+  A-003:
+    description: "Bloqueo de apuestas que excedan saldo"
+    risk: "LOW"
+    justification: "Comportamiento esperado"
+
+  A-004:
+    description: "Velocidad del marco en bonus: 100ms por posición"
+    risk: "LOW"
+    justification: "No especificado, asumir valor razonable"
+
+  A-005:
+    description: "Persistencia solo en Fase 4"
+    risk: "LOW"
+    justification: "Explícito en documento"
+
+# ============================================
+# PREGUNTAS PENDIENTES
+# ============================================
+
+open_questions:
+
+  Q-001:
+    question: "¿Los 5 carriles tienen distribución idéntica o diferente?"
+    impact: "MEDIUM"
+    status: "ASSUMED"
+    assumption: "Distribución idéntica, orden diferente"
+
+  Q-002:
+    question: "¿Qué sucede si el jugador no tiene créditos suficientes?"
+    impact: "HIGH"
+    status: "ASSUMED"
+    assumption: "Bloqueo de apuesta"
+
+  Q-003:
+    question: "¿Hay límite máximo de créditos?"
+    impact: "LOW"
+    status: "ASSUMED"
+    assumption: "Sin límite (long)"
+
+  Q-004:
+    question: "¿Velocidad del marco en bonus?"
+    impact: "LOW"
+    status: "ASSUMED"
+    assumption: "100ms configurable"
+
+  Q-005:
+    question: "¿Qué sistema de build se utilizará?"
+    impact: "MEDIUM"
+    status: "OPEN"
+    options: ["Maven", "Gradle"]
